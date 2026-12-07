@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Touchline: football training coach</title>
+<meta name="description" content="Position drills, weekly plans, gym work and workload tracking for footballers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Touchline: football training coach">
+<meta property="og:description" content="Position drills, weekly plans, gym work and workload tracking for footballers.">
+<meta name="theme-color" content="#1f5a3a">
+<meta name="apple-mobile-web-app-title" content="Touchline">
+<style>
+:root{--bg:#f1f4ec;--card:#fff;--ink:#12201a;--mute:#5a6a5f;--pitch:#1f5a3a;--pitch2:#256b44;--acc:#ffd23f;--on:#fff;--line:#d5ddd0;--ok:#1f7a4a;--warn:#b7791f;--bad:#c0392b;--low:#2f6db5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1711;--card:#16251c;--ink:#e9f1ea;--mute:#9db0a2;--pitch:#4fbf84;--on:#0d1711;--line:#2a3c30;--ok:#4fbf84;--warn:#e0b04a;--bad:#ee7b6c;--low:#6fa8e8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1711;--card:#16251c;--ink:#e9f1ea;--mute:#9db0a2;--pitch:#4fbf84;--on:#0d1711;--line:#2a3c30;--ok:#4fbf84;--warn:#e0b04a;--bad:#ee7b6c;--low:#6fa8e8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Trebuchet MS",Helvetica,Arial,sans-serif}
+main{max-width:660px;margin:0 auto;padding:0 14px 96px}
+.hero{margin:0 -14px;padding:26px 18px 20px;color:#fff;background:repeating-linear-gradient(90deg,#1b5235 0 44px,#215f3e 44px 88px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-30px;width:170px;height:170px;border:3px solid rgba(255,255,255,.35);border-radius:50%}
+.hero h1{font:800 38px/1 Georgia,serif;margin:0 0 6px;position:relative}
+.hero p{margin:0;max-width:30ch;opacity:.92;position:relative}
+.chips{display:flex;gap:8px;margin-top:14px;position:relative;flex-wrap:wrap}
+.chip{background:var(--acc);color:#12201a;font-weight:700;font-size:13px;padding:4px 11px;border-radius:20px}
+h2{font:700 21px/1.2 Georgia,serif;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+label{display:block;font-size:14px;color:var(--mute);margin:6px 0 4px}
+select,input[type=number],input[type=date],input[type=text]{width:100%;padding:11px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:660px;border-left:1px solid var(--line);border-right:1px solid var(--line);bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;padding:14px 4px;font:700 14px inherit;font-family:inherit;color:var(--mute);background:none;border:0;border-top:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--pitch);border-top-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--pitch);color:var(--on);border:0;border-radius:10px;padding:13px 16px;font:700 16px inherit;font-family:inherit;cursor:pointer;width:100%}
+.btn.alt{background:none;color:var(--pitch);border:1px solid var(--pitch)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pitch);color:var(--on);border-color:var(--pitch);font-weight:700}
+details.drill{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+details.drill summary{padding:14px;cursor:pointer;list-style:none}
+details.drill summary::-webkit-details-marker{display:none}
+.drill h3{margin:0;font-size:17px}
+.dose{color:var(--pitch);font-weight:700;font-size:14px}
+.watch{float:right;background:var(--acc);color:#12201a;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.body{padding:0 14px 14px}
+.body svg{width:100%;height:auto;border-radius:8px;display:block}
+.twist{background:var(--bg);border-left:4px solid var(--acc);padding:8px 10px;margin:10px 0;font-size:14px;border-radius:0 8px 8px 0}
+.body ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.card ol{padding-left:20px;margin:8px 0}a.btn{display:block;text-align:center;text-decoration:none}#errb{position:fixed;top:0;left:0;right:0;background:var(--bad);color:#fff;padding:8px 12px;z-index:30;font-size:14px}#guide{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px)}.gin{max-width:660px;margin:0 auto;padding:14px 0 30px}.badge{display:inline-block;padding:4px 12px;border-radius:20px;border:1px solid var(--line);margin:3px;font-size:13px;opacity:.55}.badge.on{background:var(--acc);color:#12201a;border-color:var(--acc);opacity:1;font-weight:700}nav button{font-size:13px!important}.lg{font-size:12px;color:var(--mute);margin-top:6px}
+.day{border-left:6px solid var(--pitch)}
+.day.done{opacity:.6;border-left-color:var(--acc)}
+.day h3{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.day .focus{color:var(--mute);font-size:14px;margin-bottom:6px}
+.day ol{margin:0;padding-left:20px}
+.tick{background:none;border:1px solid var(--pitch);color:var(--pitch);border-radius:20px;padding:2px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.day.done .tick{background:var(--pitch);color:var(--on)}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.big{font:800 54px/1 Georgia,serif}
+.zone{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;font-size:14px;color:#fff}
+.bars{display:flex;align-items:flex-end;gap:3px;height:80px;margin-top:10px}
+.bars div{flex:1;background:var(--pitch);border-radius:3px 3px 0 0;min-height:2px}
+.note{font-size:13px;color:var(--mute)}
+.flag{border-left:5px solid var(--bad)}
+[hidden]{display:none!important}
+</style>
+<script data-goatcounter="https://touchlinecoach.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Touchline</h1><p>Your own coach for the days nobody is shouting instructions at you.</p><div class="chips" id="chips"></div></header>
+
+<section id="p-today" role="tabpanel">
+ <div class="card" id="wel" hidden></div><div class="card" id="adv"></div>
+ <div class="card"><label>Time available (minutes)</label><div class="seg" id="tm"></div>
+ <label for="dt">Today is</label><select id="dt"><option value="n">A normal training day</option><option value="pre">Before a match</option><option value="post">After a match</option><option value="inj">Returning from injury</option><option value="gym">Gym day</option></select>
+ <label>Who is training with you?</label><div class="seg" id="tmode"></div>
+ <label>Limits</label><div class="seg" id="kit"><button data-k="sp">Small space</button><button data-k="nw">No wall</button></div></div>
+ <div class="card" id="tsess"></div><div class="card" id="chal"></div>
+</section>
+<section id="p-prog" role="tabpanel" hidden><h2>Your progress</h2><div class="card" id="stk"></div><div id="lvadv"></div><h2>Badges</h2><div class="card" id="bdg"></div><h2>Personal bests</h2><div class="card" id="pbs"></div><h2>This week</h2><div class="card" id="wk"></div><h2>Share with a friend</h2><div class="card"><button class="btn" id="cpl">Copy link</button><button class="btn alt" id="shr" style="margin-top:8px" hidden>Share via…</button><p class="note" id="shn"></p><p class="note">Tap Copy link, then paste it into WhatsApp, a text or an email. Each person’s progress stays on their own device.</p></div></section>
+<div id="guide" hidden></div>
+<section id="p-drills" role="tabpanel" hidden>
+ <div class="card"><div class="row">
+  <div><label for="pos">Position</label><select id="pos"><option value="fw">Forward</option><option value="mf">Midfielder</option><option value="df">Defender</option><option value="gk">Goalkeeper</option></select></div>
+  <div><label for="lvl">Level</label><select id="lvl"><option value="0">Building (new to structured training)</option><option value="1">Club level</option><option value="2">Elite (academy or state)</option></select></div>
+ </div></div>
+ <h2>Who is training with you?</h2><div class="seg" id="mode"></div><h2>All drills (<span id="cnt"></span>)</h2>
+ <div id="drills"></div><h2>Gym exercises</h2><div id="gymlib"></div>
+</section>
+
+<section id="p-plan" role="tabpanel" hidden>
+ <div class="card"><label>Training days per week</label><div class="seg" id="days"></div>
+ <div id="meta" class="note" style="margin-top:8px"></div>
+ <div class="prog"><i id="bar"></i></div><div class="note" id="progt"></div></div>
+ <div id="plan"></div>
+ <button class="btn alt" id="reset">Start a new week</button>
+</section>
+
+<section id="p-load" role="tabpanel" hidden>
+ <div class="card"><h2 style="margin-top:0">Log today</h2>
+  <div class="row"><div><label for="date">Date</label><input type="date" id="date"></div><div><label for="sleep">Sleep (hours)</label><input type="number" id="sleep" min="0" max="14" step="0.5" value="8"></div></div>
+  <label>Muscle soreness (1 fresh, 5 very sore)</label><div class="seg" id="sore"></div>
+  <label>Hydration (1 poor, 5 great)</label><div class="seg" id="hyd"></div>
+  <div class="row"><div><label for="min">Training or match minutes</label><input type="number" id="min" min="0" max="300" value="60"></div><div><label for="rpe">Effort (1 easy, 10 maximal)</label><input type="number" id="rpe" min="0" max="10" value="6"></div></div>
+  <p class="note">Rest day? Set minutes to 0.</p><button class="btn" id="save">Save today’s log</button></div>
+ <h2>Injury risk indicator</h2><div class="card" id="risk"></div><h2>Workload ratio</h2><div class="card" id="result"></div>
+ <div class="row"><button class="btn alt" id="demo">Load sample data</button><button class="btn alt" id="clear">Clear my logs</button></div>
+ <p class="note">Workload = minutes × effort. The ratio compares your last 7 days with your last 28. It flags sudden spikes. It does not predict injuries or replace a physio. Logs stay on this device.</p>
+</section>
+</main>
+<nav role="tablist"><button role="tab" data-t="today" aria-selected="true">Today</button><button role="tab" data-t="drills" aria-selected="false">Drills</button><button role="tab" data-t="plan" aria-selected="false">Plan</button><button role="tab" data-t="prog" aria-selected="false">Progress</button><button role="tab" data-t="load" aria-selected="false">Load</button></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LV=["Building","Club","Elite"],REST=["90 s","60 s","40 s"];
+// [name, mode(s solo, p partner, g group), anim, sets, amount, unit, cue, easier, harder]
+const D={
+fw:[["Wall-pass finishing","s","wall",3,10,"rebounds each foot","Strike firmly, control the rebound, shoot on the second touch.","Use a stationary ball first.","Two-touch limit and weaker foot only."],
+["Dribble through cones, then shoot","s","shoot",4,5,"reps","Close control through the cones, head up, finish across goal.","Wide cone spacing.","Cones one metre apart and a 6-second limit."],
+["Cut-back finishing","p","cross",3,6,"shots per side","Arrive late, plant beside the ball, aim for the far corner.","Server places the ball.","Server crosses at pace, one touch finish."],
+["Runs in behind","g","run",6,6,"runs","Check away, spin the line, arrive with your head up.","Jog the movement first.","Time every run and beat your best."],
+["Hold-up and lay-off","p","wall",3,8,"passes","Stay low, use your arm for balance, lay off in one touch.","Ball played to feet.","Partner pressures from behind."],
+["First-touch juggling","s","juggle",4,30,"touches","Soft touch with laces, alternate feet, keep it low.","Allow one bounce.","No bounce, include thigh and head."],
+["Weak-foot shooting","s","shoot",4,8,"shots","Same technique, slower build-up, trust your plant foot.","Use a stationary ball.","Move onto the ball and strike first time."],
+["Sprint starts and acceleration","s","sprint",6,20,"m sprints","Low drive angle, big arm swing, first three steps explosive.","Start from a stand.","Start from a push-up position."],
+["Volley and half-volley finishing","p","cross",3,6,"volleys each foot","Eyes on the ball, lock the ankle, strike through the middle.","Feed from your hands.","Feed from a throw with a defender."],
+["1v1 duels to goal","g","jockey",5,5,"duels","Attack the front foot, change pace after the move.","Defender at half speed.","Defender at full speed, 5-second clock."],
+["Heading to score","p","header",3,8,"headers","Attack the ball, contact with the forehead, steer down.","Self-feed from hands.","Crossed delivery with a challenger."],
+["Pressing triggers","g","jockey",4,6,"presses","Curve your run to cut the passing lane, then close fast.","Walk the pattern.","Full intensity, 6-second reaction."]],
+mf:[["Wall passing, both feet","s","wall",4,12,"passes","Pass firmly, first touch sets up the next pass.","Use your stronger foot.","One touch only, alternate feet."],
+["Ladder footwork","s","ladder",4,3,"rounds","Quick small steps, eyes up, stay light on your toes.","Walk the ladder.","Add a ball at your feet."],
+["Juggling circuits","s","juggle",4,40,"touches","Soft touch, keep it low, alternate feet.","Allow one bounce.","Thigh, foot and head in sequence."],
+["Receive and turn off a wall","s","wall",3,10,"turns","Scan, receive on the back foot, turn away from pressure.","Stationary turns.","Turn on the move, one touch."],
+["Long diagonal switches","p","longpass",3,8,"passes","Lean back, strike low through the ball, follow through.","25 m target.","40 m onto a moving target."],
+["Rondo in tight squares","g","rondo",4,3,"min rounds","Open body shape, pass with weight, find a new angle.","Three touches allowed.","One touch."],
+["Third-man combinations","g","pass",4,6,"sequences","Move straight after passing so the third player is free.","Walk through it.","Match-pace with a time limit."],
+["Box-to-box interval runs","s","sprint",6,40,"m runs","Jog-sprint-jog, recover your breathing on the jog.","70% effort.","Add a ball and finish with a shot."],
+["Dribble slalom","s","slalom",4,6,"runs","Close control, head up between cones, accelerate out.","Wide spacing.","Tight spacing, weaker foot only."],
+["Long-range shooting","s","shoot",3,8,"shots","Lock the ankle, strike through the ball, keep it low.","Stationary ball.","Move onto the ball and shoot first time."],
+["Pass-and-move triangles","p","pass",4,6,"sequences","Move straight after passing, keep the triangle shape.","Walk through it.","One touch, match pace."],
+["Pressing and cover shadow","g","jockey",4,6,"presses","Cut the passing lane as you close, stay compact.","Walk the pattern.","Full speed, 6-second reaction."]],
+df:[["Jockeying 1v1","p","jockey",4,5,"reps","Side-on stance, an arm’s length away, force onto the weaker foot.","Attacker walks.","Attacker at pace with a goal to run at."],
+["Heading to clear","p","header",3,10,"headers","Attack the ball, contact with the forehead, aim high and wide.","Self-feed.","Serve from a cross with a challenger."],
+["Long diagonal passes","p","longpass",3,8,"passes","Lean back slightly, strike low through the ball, follow through.","25 m target.","40 m onto a moving target."],
+["Recovery runs","s","sprint",6,25,"m runs","Drop your hips and sprint at an angle to cut off the line.","Jog the angle.","Start from a back-turned position."],
+["Shuffle and back-pedal ladder","s","ladder",4,3,"rounds","Stay low, hips square, feet never cross.","Walk it.","Add a reaction call to change direction."],
+["Wall passing, weak foot","s","wall",3,12,"passes","Short firm passes, balance on the plant foot.","Both feet.","Weaker foot only, one touch."],
+["Tackle timing","p","jockey",4,5,"reps","Wait for the heavy touch, then step in and win the ball.","Attacker at half speed.","Full speed, no fouls."],
+["Aerial jump timing","s","header",4,8,"jumps","Time the jump, arch your back, attack the ball at the peak.","Two-foot take-off.","One-foot run-up take-off."],
+["Defensive line shape","g","pass",4,5,"minute rounds","Step up together, hold the line, talk constantly.","Walk it.","Full speed with a live striker."],
+["Cross clearing","p","cross",3,8,"clearances","Call early, attack the ball, clear high and wide.","Server crosses softly.","Server crosses at pace, striker challenges."],
+["Passing under pressure","g","rondo",4,4,"min rounds","Scan first, play the safe pass, keep the shape.","Three touches.","One touch."],
+["Close-control dribbling","s","slalom",4,6,"runs","Small touches, head up, protect the ball with your body.","Wide spacing.","Tight spacing, weaker foot."]],
+gk:[["Shot-stopping dives","p","save",4,6,"saves per side","Set your feet, push off the near foot, hands behind the ball.","Low shots only.","Two shots in quick succession."],
+["Wall rebound reactions","s","wall",4,15,"rebounds","Stay on your toes, hands ready, react to the deflection.","Slow rebounds.","Random angles, one touch."],
+["Footwork ladder","s","ladder",4,3,"rounds","Small quick steps, end set and still.","Walk it.","React to a call, then dive."],
+["Kicking distribution","s","longpass",3,8,"kicks","Pick the target first, strike through the middle of the ball.","Short target.","Long target, weaker foot."],
+["Catching crosses","p","cross",3,8,"crosses","Call early, take off on one leg, catch at the highest point.","Crosses from standing.","Crosses at pace with two attackers."],
+["Ground diving technique","s","save",3,6,"dives per side","Lead with the hands, land on your side, get up quickly.","Dive onto a mat.","Dive then recover to save a second ball."],
+["Throwing to targets","s","longpass",3,8,"throws","Use a clean overarm or roll, aim to the target’s moving side.","Short target.","Long target, moving."],
+["Juggling and ball feel","s","juggle",4,30,"touches","Soft touch, keep it close, alternate feet.","Allow a bounce.","No bounce."],
+["One-on-one smothering","p","save",4,5,"reps","Close the angle, stay big, stay on your feet as long as possible.","Attacker at half speed.","Full speed, angled runs."],
+["Sweeper-keeper sprints","s","sprint",6,20,"m runs","Read the ball early, explode off your first step.","Jog it.","Start from a dive position."],
+["Back-pass control","s","wall",3,10,"passes","Receive on the side foot, open your body, pass first time.","Two touches.","One touch, both feet."],
+["Small-sided keeping","g","rondo",4,4,"min rounds","Talk constantly, stay central, be the extra passing option.","Slower pace.","One touch for outfield players."]]};
+const dose=(d,L)=>`${L==0?Math.max(2,d[3]-1):L==2?d[3]+1:d[3]} × ${Math.round(d[4]*[.7,1,1.25][L])} ${d[5]}`;
+const G={
+low:[[["Bodyweight or goblet squat","2 × 10"],["Light dumbbell Romanian deadlift","2 × 10"],["Walking lunge","2 × 10 each leg"],["Glute bridge","2 × 12"],["Calf raise","2 × 15"]],
+[["Back or goblet squat","3 × 8"],["Romanian deadlift","3 × 8"],["Walking lunge","3 × 10 each leg"],["Nordic hamstring curl","3 × 5"],["Calf raise","3 × 15"]],
+[["Heavy back squat","4 × 5"],["Trap-bar deadlift","4 × 4"],["Bulgarian split squat","3 × 6 each leg"],["Nordic hamstring curl","4 × 6"],["Jump squat","3 × 5"]]],
+up:[[["Push-up","2 × 8"],["Band or dumbbell row","2 × 10"],["Plank","2 × 30 s"],["Dead bug","2 × 8 each side"]],
+[["Bench press or push-up","3 × 8"],["Row or pull-up","3 × 8"],["Overhead press","3 × 8"],["Plank","3 × 40 s"],["Pallof press","3 × 10 each side"]],
+[["Bench press","4 × 5"],["Weighted pull-up","4 × 5"],["Push press","3 × 5"],["Ab wheel rollout","3 × 8"],["Pallof press","3 × 12 each side"]]],
+spd:[[["Sprints","4 × 20 m"],["T-drill agility","3 rounds"],["Skipping or A-march","2 × 20 m"]],
+[["Sprints","6 × 30 m"],["T-drill agility","4 rounds"],["Box jumps","4 × 5"]],
+[["Sprints","8 × 30 m"],["Resisted sprints","4 × 20 m"],["Agility cone circuit","5 rounds"],["Depth jumps","3 × 5"]]],
+rec:[["Easy jog or bike","20 min"],["Mobility flow","10 min"],["Foam rolling","8 min"]]};
+const ORDER={3:["low","tech","up"],4:["low","tech","spd","up"],5:["low","tech","spd","up","rec"],6:["low","tech","spd","up","tech","rec"]};
+const WEEK={3:["Mon","Wed","Fri"],4:["Mon","Tue","Thu","Sat"],5:["Mon","Tue","Thu","Fri","Sun"],6:["Mon","Tue","Wed","Thu","Sat","Sun"]};
+const FOCUS={low:"Legs and strength",up:"Upper body and core",spd:"Speed and agility",tech:"Position technical session",rec:"Recovery and mobility"};
+const POSN={fw:"Forward",mf:"Midfielder",df:"Defender",gk:"Goalkeeper"};
+let S=store.get("tt2.s",{pos:"fw",lvl:1,days:4,mode:"all"}),DONE=store.get("tt2.done",{});
+const save=()=>store.set("tt2.s",S);
+
+// animated pitch demos
+const P=(c,cap,d)=>`<svg viewBox="0 0 200 120" role="img" aria-label="Animated drill diagram"><defs><pattern id="gs" width="20" height="120" patternUnits="userSpaceOnUse"><rect width="10" height="120" fill="#1f6a3f"/><rect x="10" width="10" height="120" fill="#247a47"/></pattern></defs><rect width="200" height="120" fill="url(#gs)"/><g fill="none" stroke="#fff" stroke-opacity=".55"><rect x="1" y="1" width="198" height="98"/><circle cx="100" cy="50" r="14"/><rect x="164" y="25" width="36" height="50"/><rect x="190" y="40" width="10" height="20" stroke-width="2"/></g>${c}<rect y="100" width="200" height="20" fill="#000" fill-opacity=".6"/>${cap.map((s,i)=>`<text x="100" y="113" text-anchor="middle" font-size="7.5" fill="#fff" font-family="sans-serif"><animate attributeName="opacity" calcMode="discrete" keyTimes="0;.33;.66" values="${[0,1,2].map(j=>j==i?1:0).join(";")}" dur="${d}s" repeatCount="indefinite"/>${i+1}. ${s}</text>`).join("")}</svg>`;
+const M=(p,d,x="")=>`<animateMotion dur="${d}s" repeatCount="indefinite" path="${p}" ${x}/>`;
+const dot=(c,r,m)=>`<circle r="${r}" fill="${c}" stroke="#fff" stroke-width="1">${m}</circle>`;
+const Y=m=>dot("#ffd23f",5,m),B=m=>dot("#fff",3,m),O=m=>dot("#e74c3c",5,m);
+const st=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f" stroke="#fff"/>`;
+const cn=(x,y)=>`<polygon points="${x},${y-4} ${x-4},${y+3} ${x+4},${y+3}" fill="#ff8c1a"/>`;
+const R=p=>`<path d="${p}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 3"/>`;
+const K1='keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"',KB='keyPoints="0;.72;1;1" keyTimes="0;.68;.82;1" calcMode="linear"',KK='keyPoints="0;0;1;1" keyTimes="0;.7;.85;1" calcMode="linear" fill="freeze"';
+const A={
+shoot:()=>{const p="M15,50 L45,50 L80,38 L110,62 L135,50";return P(cn(45,50)+cn(80,38)+cn(110,62)+R(p)+Y(M(p,5,K1))+B(M("M15,53 L45,53 L80,41 L110,65 L135,53 L192,50",5,KB))+O(M("M192,50 L192,36",5,KK)),["Set your first touch","Open your hips","Strike low, far corner"],5)},
+save:()=>P(st(110,50)+B(M("M110,50 L192,38",4,'keyPoints="0;0;1;1" keyTimes="0;.35;.5;1" calcMode="linear"'))+O(M("M192,50 L192,32",4,'keyPoints="0;0;1;1" keyTimes="0;.4;.55;1" calcMode="linear" fill="freeze"')),["Set your feet and read it","Push off the near foot","Hands behind the ball"],4),
+slalom:()=>{const p="M10,50 L45,38 L75,62 L105,38 L135,62 L185,50";return P(cn(45,50)+cn(75,50)+cn(105,50)+cn(135,50)+R(p)+Y(M(p,5))+B(M("M10,53 L45,41 L75,65 L105,41 L135,65 L185,53",5)),["Close control, small touches","Head up between cones","Accelerate out of the last cone"],5)},
+pass:()=>P(st(30,50)+st(100,18)+st(170,50)+st(100,82)+B(M("M30,50 L100,18 L170,50 L100,82 L30,50",4)),["Scan before you receive","Weight the pass","Move straight after passing"],4),
+longpass:()=>P(st(25,82)+Y(M("M185,60 L170,28",3.5))+B(M("M25,82 Q100,-12 170,28",3.5)),["Lean back slightly","Strike low through the ball","Follow through to the target"],3.5),
+run:()=>P(st(20,88)+O(M("M95,40 L125,30",2.6))+Y(M("M60,85 L150,25",2.6))+B(M("M20,88 L150,25",2.6,'keyPoints="0;1;1" keyTimes="0;.9;1"')),["Check away first","Spin the line behind","Arrive with your head up"],2.6),
+rondo:()=>P(st(60,25)+st(140,25)+st(140,75)+st(60,75)+O(M("M100,50 L120,38 L110,62 L85,45 L100,50",4))+B(M("M60,25 L140,25 L140,75 L60,75 L60,25",5)),["Open body shape","Pass with weight","Find a new angle"],5),
+jockey:()=>P(Y(M("M20,50 L80,35 L100,65 L150,40 L185,50",5))+O(M("M45,50 L95,38 L115,62 L160,42 L190,50",5.3)),["Side-on stance","Stay an arm’s length away","Force them to the weaker foot"],5),
+wall:()=>P(`<rect x="175" y="22" width="6" height="56" fill="#ddd"/>`+Y(M("M88,50 L92,55 L88,50",2.2))+B(M("M95,50 L172,50 L95,50",2.2)),["Pass firmly at the wall","Control with your first touch","Alternate both feet"],2.2),
+juggle:()=>P(st(100,75)+B(M("M100,62 L100,25 L100,62",1.2)),["Soft touch with the laces","Keep it low and close","Alternate your feet"],1.2),
+header:()=>P(Y(M("M100,80 L100,58 L100,80",3.5,'keyPoints="0;0;1;1" keyTimes="0;.25;.5;1"'))+B(M("M20,88 Q70,15 100,55 Q135,5 185,80",3.5)),["Keep your eyes on the ball","Attack it, do not wait","Drive through with the forehead"],3.5),
+ladder:()=>{let s="",p="M20,50";for(let i=0;i<8;i++){s+=`<rect x="${28+i*16}" y="37" width="14" height="26" fill="none" stroke="#fff" stroke-opacity=".7"/>`;p+=` L${35+i*16},${i%2?58:42}`}p+=" L180,50";return P(s+R(p)+Y(M(p,4)),["Quick, small steps","Eyes up, not on your feet","Stay light on your toes"],4)},
+sprint:()=>P(cn(30,50)+cn(170,50)+R("M30,50 L170,50")+Y(M("M30,50 L170,50 L30,50",3.2)),["Explode from a low start","Drive your arms","Decelerate low and turn"],3.2),
+cross:()=>P(Y(M("M15,15 L140,15",4))+B(M("M15,18 L140,18 Q170,30 150,52",4))+Y(M("M110,85 L150,52",4,'keyPoints="0;0;1;1" keyTimes="0;.4;.85;1"')),["Beat the full-back wide","Whip it across the goal","Arrive late and finish"],4)};
+const TAG={s:"Solo",p:"With a partner",g:"Group"};let SH=0;
+function filt(){return D[S.pos].filter(d=>!S.mode||S.mode==="all"||d[1]===S.mode)}
+function pick(i){const f=filt(),n=Math.min(6,f.length);return Array.from({length:n},(_,k)=>f[(i*3+k)%f.length])}
+function sess(){const f=filt().slice();let x=(new Date().getDate()*97+SH*31+S.lvl+1)%2147483647;const r=()=>(x=x*48271%2147483647)/2147483647;
+ for(let i=f.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[f[i],f[j]]=[f[j],f[i]]}
+ const n=Math.min(6,f.length),m=[10,15,18][S.lvl];
+ $("#sess").innerHTML=`<strong>Today’s session: about ${25+n*m} minutes</strong><div class="note">10 min warm-up, ${n} drills of about ${m} min each, 15 min cool-down</div><ol>${f.slice(0,n).map(d=>`<li>${d[0]} <span class="note">(${TAG[d[1]]})</span></li>`).join("")}</ol><button class="btn alt" id="shuf">Shuffle session</button>`;
+ $("#shuf").onclick=()=>{SH++;sess()}}
+function drills(){
+ const L=S.lvl,f=filt();$("#cnt").textContent=f.length;
+ $("#drills").innerHTML=f.map(d=>`<details class="drill"><summary><span class="watch">${TAG[d[1]]}</span><h3>${d[0]}</h3><div class="dose">${LV[L]}: ${dose(d,L)} · rest ${REST[L]}</div></summary>
+ <div class="body">${A[d[2]]()}<div class="lg">Yellow: you. White: ball. Red: opponent or keeper. Orange: cones. Animated diagram, not video.</div>
+ <div class="twist"><strong>${L==0?"Easier":L==2?"Harder":"Standard"}:</strong> ${L==0?d[7]:L==2?d[8]:"Run it as written. Move to the harder version when it feels easy: "+d[8]}</div><ul><li>${d[6]}</li></ul></div></details>`).join("")+`<p class="note">Warm up first. Stop a drill when your technique drops.</p>`;
+}
+function modeUI(){const o=[["all","All"],["s","Solo"],["p","Partner"],["g","Group"]];$("#mode").innerHTML=o.map(a=>`<button aria-pressed="${(S.mode||"all")===a[0]}" data-v="${a[0]}">${a[1]}</button>`).join("");$("#mode").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.mode=b.dataset.v;save();modeUI();refresh()}}
+function plan(){
+ const o=ORDER[S.days],w=WEEK[S.days],L=S.lvl,k=S.pos+L+S.days;
+ const th=[3,3.5,4][L]*Math.round(S.days>4?1:1.2);
+ $("#meta").textContent=`${POSN[S.pos]} · ${LV[L]} · sessions run about ${[75,100,120][L]} minutes with ${REST[L]} rest between sets.`;
+ $("#plan").innerHTML=o.map((t,i)=>{
+  const items=wrapDay(t,t==="tech"?pick(i).map(d=>d[0]+" ("+dose(d,L)+")"):t==="rec"?G.rec.map(g=>g[0]+", "+g[1]):G[t][L].map(g=>g[0]+": "+g[1]));
+  const id=k+"-"+i,dn=!!DONE[id];
+  return `<div class="card day${dn?" done":""}"><h3><span>${w[i]}</span><button class="tick" data-id="${id}">${dn?"Done":"Mark done"}</button></h3><div class="focus">${FOCUS[t]}</div><ol>${items.map(x=>"<li>"+x+"</li>").join("")}</ol></div>`}).join("");
+ $("#plan").onclick=e=>{const b=e.target.closest(".tick");if(!b)return;DONE[b.dataset.id]=!DONE[b.dataset.id];store.set("tt2.done",DONE);plan()};
+ const n=o.filter((t,i)=>DONE[k+"-"+i]).length;
+ $("#bar").style.width=(n/o.length*100)+"%";$("#progt").textContent=`${n} of ${o.length} sessions done this week`;
+}
+function chips(){$("#chips").innerHTML=`<span class="chip">${POSN[S.pos]}</span><span class="chip">${LV[S.lvl]}</span><span class="chip">${S.days} days a week</span>`}
+function refresh(){chips();drills();gymLib();plan();today()}
+function seg(el,vals,cur,cb){el.innerHTML=vals.map(v=>`<button aria-pressed="${v==cur}" data-v="${v}">${v}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");cb(+b.dataset.v)}}
+// workload
+let sore=2,hyd=4;const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),logs=()=>store.get("tt2.log",{});
+function addDays(s,n){const d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return iso(d)}
+function sumLoad(L,end,n){let t=0;for(let i=0;i<n;i++){const e=L[addDays(end,-i)];if(e)t+=e.min*e.rpe}return t}
+function result(){
+ const L=logs(),keys=Object.keys(L).sort(),box=$("#result");
+ if(!keys.length){box.innerHTML="<p style='margin:0'>No logs yet. Save today’s log, or load sample data to see how the ratio looks.</p>";return}
+ const last=keys[keys.length-1],span=Math.round((new Date(last)-new Date(keys[0]))/864e5)+1;
+ const a=sumLoad(L,last,7)/7,c=sumLoad(L,last,28)/28,r=c>0?a/c:0;let z,col,msg;
+ if(span<21){z="Building baseline";col="var(--low)";msg=`Log ${21-span} more days for a reliable ratio.`}
+ else if(r>1.5){z="High spike";col="var(--bad)";msg="Your last week is far above your usual load. Cut intensity, add recovery and tell your coach."}
+ else if(r>1.3){z="Caution";col="var(--warn)";msg="Load is rising fast. Hold steady this week."}
+ else if(r>=.8){z="Sweet spot";col="var(--ok)";msg="Your recent load matches what your body is prepared for."}
+ else{z="Under-loaded";col="var(--low)";msg="You are doing less than usual. Build back gradually."}
+ const e=L[last],f=[];if(e.sleep!=null&&e.sleep<6)f.push("sleep under 6 hours");if(e.sore!=null&&e.sore>=4)f.push("high soreness");if(e.hyd!=null&&e.hyd<=2)f.push("low hydration");
+ const b=[];for(let i=13;i>=0;i--){const x=L[addDays(last,-i)];b.push(x?x.min*x.rpe:0)}const mx=Math.max(...b,1);
+ box.innerHTML=`<div class="big">${span<21?"–":r.toFixed(2)}</div><div style="margin:6px 0"><span class="zone" style="background:${col}">${z}</span></div><p style="margin:6px 0">${msg}</p><div class="note">7-day average ${a.toFixed(0)} · 28-day average ${c.toFixed(0)} · ${span} days logged</div><div class="bars">${b.map(v=>`<div style="height:${Math.max(2,v/mx*100)}%"></div>`).join("")}</div><div class="note">Daily load, last 14 days, oldest on the left.</div>${f.length?`<div class="card flag" style="margin-bottom:0"><strong>Flags for ${last}:</strong> ${f.join(", ")}. Take these seriously even if the ratio looks fine.</div>`:""}`;
+}
+function init(){
+ $("#pos").value=S.pos;$("#lvl").value=S.lvl;
+ $("#pos").onchange=e=>{S.pos=e.target.value;save();refresh()};
+ $("#lvl").onchange=e=>{S.lvl=+e.target.value;save();refresh()};
+ seg($("#days"),[3,4,5,6],S.days,v=>{S.days=v;save();refresh()});
+ seg($("#sore"),[1,2,3,4,5],sore,v=>sore=v);seg($("#hyd"),[1,2,3,4,5],hyd,v=>hyd=v);
+ $("#date").value=iso(new Date());
+ $("#reset").onclick=()=>{DONE={};store.set("tt2.done",DONE);plan()};
+ $("#save").onclick=()=>{const d=$("#date").value;if(!d)return;const L=logs();L[d]={sleep:+$("#sleep").value,sore,hyd,min:Math.max(0,+$("#min").value),rpe:Math.min(10,Math.max(0,+$("#rpe").value)),nig:(L[d]||{}).nig};store.set("tt2.log",L);result()};
+ $("#demo").onclick=()=>{const L={},t=iso(new Date());for(let i=34;i>=0;i--){const w=i%7,sp=i<7;L[addDays(t,-i)]={sleep:w===3?5.5:7.5,sore:sp?4:2,hyd:3,min:w===6?0:(sp?90:60),rpe:sp?8:6}}store.set("tt2.log",L);result()};
+ $("#clear").onclick=()=>{store.set("tt2.log",{});result()};
+ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));["today","drills","plan","prog","load"].forEach(t=>$("#p-"+t).hidden=t!==b.dataset.t);scrollTo(0,0);if(b.dataset.t=='today')today();if(b.dataset.t=='prog')prog()});
+ modeUI();initNew();initShare();refresh();welcome();result();prog();
+}
+// ---- habit features ----
+let TS,GS=null,GT=null,OVR=0;
+const TD=()=>iso(new Date()),fmt=s=>Math.floor(s/60)+":"+String(Math.max(0,s%60)).padStart(2,"0");
+const ss=()=>store.get("tt3.sess",[]),pbs=()=>store.get("tt3.pb",{});
+const mon=d=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
+const CH=["30 juggling touches without a drop","20 wall passes in a row with your weaker foot","5 of 10 shots on target with your weaker foot","The ladder three times without looking down","10 sprints of 15 m, beat your first time","Dribble through 5 cones in under 8 seconds","20 thigh-to-foot juggles","Receive and turn 15 times against a wall","20 wall passes while balancing on one leg","30 seconds of fastest feet in a small square","25 touches using both feet only","Hit a target 10 of 15 times from 12 m","Control 20 passes with the sole of your boot","15 headers against a wall or self-fed"];
+const PBD=[["jug","Juggling touches without a drop","touches",1],["wall","Wall passes in 60 seconds","passes",1],["spr","30 m sprint time","seconds",0],["wf","Weak-foot shots on target out of 10","of 10",1]];
+function logToday(min,rpe){const L=logs(),d=TD(),e=L[d]||{sleep:null,sore:null,hyd:null,min:0,rpe:0},t=e.min+min;e.rpe=t?Math.round((e.min*e.rpe+min*rpe)/t):0;e.min=t;L[d]=e;store.set("tt2.log",L)}
+function setSore(v){const L=logs(),d=TD(),e=L[d]||{sleep:null,sore:null,hyd:null,min:0,rpe:0};e.sore=v;L[d]=e;store.set("tt2.log",L);result()}
+function advice0(){const L=logs(),k=Object.keys(L).sort(),e=L[TD()];let rec=false,lt=false,msg="You are clear to train as planned.";
+ if(k.length){const last=k[k.length-1],span=Math.round((new Date(last)-new Date(k[0]))/864e5)+1,a=sumLoad(L,last,7)/7,c=sumLoad(L,last,28)/28,r=c>0?a/c:0;
+  if(e&&(e.sore>=4||(e.sleep!=null&&e.sleep<6))){rec=true;msg="Your check-in says your body is run down. A recovery session now protects tomorrow’s."}
+  else if(span>=21&&r>1.5){rec=true;msg="Your last week was far above your usual load. Take a recovery session."}
+  else if(span>=21&&r>1.3){lt=true;msg="Load is climbing fast. Keep today light and short."}
+  else if(span>=21&&r<.8){msg="You have been under-loaded lately. Today is a good day to build back up."}}
+ return{rec,lt,msg}}
+function buildToday1(){
+ const a=advice(),dt=S.dt||"n",L=dt=="inj"?0:S.lvl;let t=S.t||60;
+ if(dt=="pre"||dt=="inj"||a.lt)t=Math.min(t,30);
+ if(dt=="post"||(a.rec&&!OVR)){const mn=[12,8,6];return{rec:true,L,a,t:26,items:G.rec.map((g,i)=>({name:g[0],anim:null,dose:g[1],cue:"Keep it easy and breathe steadily.",min:mn[i]}))}}
+ let pool=D[S.pos].filter(d=>!S.mode||S.mode=="all"||d[1]==S.mode);
+ if(S.nw)pool=pool.filter(d=>d[2]!="wall");
+ if(S.sp)pool=pool.filter(d=>!["run","longpass","sprint","cross","shoot","save","header"].includes(d[2]));
+ if(dt=="pre"||dt=="inj")pool=pool.filter(d=>["juggle","wall","ladder","slalom"].includes(d[2]));
+ if(!pool.length)pool=D[S.pos].filter(d=>d[1]=="s"&&["juggle","ladder","slalom"].includes(d[2]));
+ const m=[10,15,18][L],oh=t<=15?6:t<=30?10:20,n=Math.max(1,Math.min(pool.length,Math.floor((t-oh)/m)));
+ let x=(new Date().getDate()*97+SH*31+L+t)%2147483647||7;const r=()=>(x=x*48271%2147483647)/2147483647,f=pool.slice();
+ for(let i=f.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[f[i],f[j]]=[f[j],f[i]]}
+ return{rec:false,L,a,t:oh+n*m,items:f.slice(0,n).map(d=>({name:d[0],anim:d[2],dose:dose(d,L)+" · rest "+REST[L],cue:d[6],min:m,tag:TAG[d[1]]}))}}
+function today(){
+ TS=buildToday();const a=TS.a,e=logs()[TD()],dt=S.dt||"n";$("#dt").value=dt;
+ seg($("#tm"),[15,30,60,120],S.t||60,v=>{S.t=v;save();today()});
+ $("#tmode").innerHTML=[["all","Any"],["s","Solo"],["p","Partner"],["g","Group"]].map(o=>`<button aria-pressed="${(S.mode||"all")===o[0]}" data-v="${o[0]}">${o[1]}</button>`).join("");
+ document.querySelectorAll("#kit button").forEach(b=>b.setAttribute("aria-pressed",!!S[b.dataset.k]));
+ $("#adv").innerHTML=`<strong>${TS.rec?"Recovery day":"Today"}</strong><p style="margin:4px 0">${dt=="post"?"Day after a match: keep it gentle.":dt=="pre"?"Before a match: short and sharp, nothing that tires you.":dt=="inj"?"Light ball work only. Follow your physio’s plan first, and stop if anything hurts.":a.msg}</p><label>Body check-in: how sore are you? (1 fresh, 5 very sore)</label><div class="seg" id="ck"></div><label>Any pain or niggle? (0 none, 1 mild, 2 moderate, 3 sharp)</label><div class="row"><select id="ngA"><option value="none">Where?</option><option>hamstring</option><option>groin</option><option>knee</option><option>ankle</option><option>calf</option><option>quad</option><option>back</option><option>foot</option><option>other</option></select><div class="seg" id="ngS"></div></div>${TS.rec&&a.rec?`<button class="btn alt" id="ov" style="margin-top:8px">Train anyway</button>`:""}`;
+ seg($("#ck"),[1,2,3,4,5],e&&e.sore||0,v=>{setSore(v);today()});
+ if($("#ov"))$("#ov").onclick=()=>{OVR=1;today()};const ng=(e&&e.nig)||{area:"none",sev:0};$("#ngA").value=ng.area;seg($("#ngS"),[0,1,2,3],ng.sev,v=>setNig($("#ngA").value,v));$("#ngA").onchange=()=>{const c=(logs()[TD()]||{}).nig;setNig($("#ngA").value,c?c.sev:0)};
+ $("#tsess").innerHTML=`<strong>${TS.rec?"Recovery":"Your session"}: about ${TS.t} minutes</strong><ol>${TS.items.map(d=>`<li>${d.name} <span class="note">(${d.min} min${d.tag?", "+d.tag:""})</span></li>`).join("")}</ol><button class="btn" id="go">Start guided session</button>${TS.rec?"":`<button class="btn alt" id="sh2" style="margin-top:8px">Shuffle drills</button>`}`;
+ $("#go").onclick=startG;if($("#sh2"))$("#sh2").onclick=()=>{SH++;today()};
+ const i=Math.floor(Date.now()/864e5)%14,ch=store.get("tt3.ch",{}),dn=!!ch[TD()];
+ $("#chal").innerHTML=`<strong>Daily challenge</strong><p style="margin:4px 0">${CH[i]}</p><button class="tick" id="chd">${dn?"Done":"Mark done"}</button>`;
+ $("#chd").onclick=()=>{ch[TD()]=!ch[TD()];store.set("tt3.ch",ch);today()};
+}
+function startG(){GS={i:0,ph:"work",left:TS.items[0].min*60,run:1};$("#guide").hidden=false;gview();clearInterval(GT);
+ GT=setInterval(()=>{if(!GS||!GS.run||GS.done)return;GS.left--;if(GS.left<0)nxt();else{const t=$("#gt");if(t)t.textContent=fmt(GS.left)}},1000)}
+function nxt(){const last=GS.i>=TS.items.length-1;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+ if(GS.ph=="work"&&!last&&!(TS.items[GS.i].norest||TS.items[GS.i+1].norest)){GS.ph="rest";GS.left=TS.rec?20:[90,60,40][TS.L]}
+ else if(GS.ph=="work"&&last){GS.done=1;GS.mins=TS.items.reduce((s,x)=>s+(x.norest?0:x.min),0);clearInterval(GT)}
+ else{GS.ph="work";GS.i++;GS.left=TS.items[GS.i].min*60}gview()}
+function gview(){const g=$("#guide"),it=TS.items[GS.i];
+ if(GS.done){g.innerHTML=`<div class="gin"><h2>Session done</h2><p>${TS.items.length} drills, about ${GS.mins} minutes. How did it feel?</p><div class="seg" id="fl"><button data-v="easy">Easy</button><button data-v="right">Just right</button><button data-v="hard">Too hard</button></div></div>`;return}
+ const rest=GS.ph=="rest",nx=TS.items[Math.min(GS.i+1,TS.items.length-1)];
+ g.innerHTML=`<div class="gin"><div class="note">Drill ${GS.i+1} of ${TS.items.length}</div><h2 style="margin:4px 0">${rest?"Rest. Next: "+nx.name:it.name}</h2><div class="big" id="gt">${fmt(GS.left)}</div>${!rest&&it.anim?A[it.anim]():""}<p>${rest?nx.dose:it.dose}</p><p class="note">${rest?"Shake out your legs and drink some water.":it.cue}</p><div class="row"><button class="btn" id="gp">${GS.run?"Pause":"Resume"}</button><button class="btn alt" id="gn">Skip</button><button class="btn alt" id="gq">Quit</button></div></div>`}
+function finish(f){const rpe=TS.rec?3:{easy:4,right:6,hard:8}[f];logToday(GS.mins,rpe);const s=ss(),first=!s.length;s.push({d:TD(),min:GS.mins,f,rec:TS.rec?1:0});store.set("tt3.sess",s);gc("session-done","Session completed");if(first)gc("first-session","First session completed");
+ GS=null;clearInterval(GT);$("#guide").hidden=true;today();prog();result()}
+function prog(){
+ const s=ss(),tgt=Math.min(3,S.days),wk={};s.forEach(x=>{const k=mon(x.d);wk[k]=(wk[k]||0)+1});
+ const cur=mon(TD());let st=0,k=cur;if((wk[k]||0)>=tgt)st++;k=addDays(k,-7);while((wk[k]||0)>=tgt){st++;k=addDays(k,-7)}
+ const n=s.length,tn=wk[cur]||0,mins=s.filter(x=>mon(x.d)==cur).reduce((t,x)=>t+x.min,0),P=pbs();let nb=0,nw=0;
+ PBD.forEach(p=>{let b=null;(P[p[0]]||[]).forEach(e=>{if(b===null||(p[3]?e.v>b:e.v<b)){b=e.v;nb++;if(mon(e.d)==cur)nw++}})});
+ $("#stk").innerHTML=`<strong>This week: ${tn} of ${tgt} sessions</strong><div class="prog"><i style="width:${Math.min(100,tn/tgt*100)}%"></i></div><div class="note">Weeks in a row you hit your target: ${st}. Rest days never break it.</div>`;
+ const f=s.slice(-3).map(x=>x.f);let ad="";
+ if(f.length==3&&f.every(x=>x=="easy")&&S.lvl<2)ad=`Three easy sessions in a row. <button class="tick" id="lu">Move up a level</button>`;
+ else if(f.length>=2&&f.slice(-2).every(x=>x=="hard")&&S.lvl>0)ad=`Two hard sessions in a row. <button class="tick" id="ld">Drop a level for now</button>`;
+ $("#lvadv").innerHTML=ad?`<div class="twist">${ad}</div>`:"";
+ const B=[["First session",n>=1],["10 sessions",n>=10],["25 sessions",n>=25],["50 sessions",n>=50],["2 target weeks in a row",st>=2],["First personal best",nb>=1],["5 personal bests",nb>=5]];
+ $("#bdg").innerHTML=B.map(b=>`<span class="badge${b[1]?" on":""}">${b[0]}</span>`).join("");
+ $("#pbs").innerHTML=PBD.map(p=>{const a=P[p[0]]||[],b=a.length?(p[3]?Math.max:Math.min)(...a.map(e=>e.v)):null;return `<div class="row" style="align-items:end"><div><label for="pb-${p[0]}">${p[1]}</label><input type="number" step="any" id="pb-${p[0]}" placeholder="${b===null?"No record yet":"Best: "+b+" "+p[2]}"></div><button class="btn alt" data-pb="${p[0]}" style="flex:0 0 90px">Save</button></div>`}).join("");
+ $("#wk").innerHTML=`<p style="margin:0 0 8px">Touchline week: ${tn} sessions, ${mins} minutes, ${nw} new personal bests.</p><button class="btn alt" id="cp">Copy summary</button>`;
+}
+function initNew(){
+ $("#dt").onchange=e=>{S.dt=e.target.value;OVR=0;save();today()};
+ $("#tmode").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.mode=b.dataset.v;save();modeUI();refresh()};
+ $("#kit").onclick=e=>{const b=e.target.closest("button");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];save();today()};
+ $("#guide").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.closest("#fl"))return finish(b.dataset.v);
+  if(b.id=="gp"){GS.run=!GS.run;b.textContent=GS.run?"Pause":"Resume"}
+  else if(b.id=="gn")nxt();
+  else if(b.id=="gq"){GS=null;clearInterval(GT);$("#guide").hidden=true}};
+ $("#p-prog").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id=="lu"){S.lvl++;save();$("#lvl").value=S.lvl;refresh();prog()}
+  else if(b.id=="ld"){S.lvl--;save();$("#lvl").value=S.lvl;refresh();prog()}
+  else if(b.dataset.pb){const id=b.dataset.pb,v=parseFloat($("#pb-"+id).value);if(isNaN(v))return;const P=pbs();P[id]=(P[id]||[]).concat({d:TD(),v});store.set("tt3.pb",P);prog()}
+  else if(b.id=="cp"){const t=$("#wk p").textContent;try{navigator.clipboard.writeText(t).then(()=>b.textContent="Copied",()=>b.textContent="Copy failed")}catch(x){b.textContent="Select and copy the text above"}}};
+}
+
+// ---- injury-risk indicator ----
+function risk(end){
+ const L=logs(),ks=Object.keys(L).filter(k=>k<=end).sort();if(!ks.length)return null;
+ const span=Math.round((new Date(end)-new Date(ks[0]))/864e5)+1,F=[],add=(p,t,w)=>{if(p>0)F.push({p,t,w})};
+ const a=sumLoad(L,end,7)/7,c=sumLoad(L,end,28)/28,r=c>0?a/c:0;
+ if(span>=21){if(r>1.5)add(30,"Workload ratio "+r.toFixed(2),"Your last 7 days are far heavier than your 28-day norm.");
+  else if(r>1.3)add(18,"Workload ratio "+r.toFixed(2),"Your last 7 days are noticeably heavier than your norm.");
+  else if(r>0&&r<.8)add(8,"Workload ratio "+r.toFixed(2),"You have been training well below your norm, so a sudden jump would be a big shock.")}
+ const w1=sumLoad(L,end,7),w0=sumLoad(L,addDays(end,-7),7);
+ if(w0>0){const ch=(w1-w0)/w0*100;if(ch>30)add(15,"Weekly load up "+Math.round(ch)+"%","A fast week-on-week jump. Increase gradually.");else if(ch>15)add(8,"Weekly load up "+Math.round(ch)+"%","Load is rising quickly week on week.")}
+ const d=[];for(let i=0;i<7;i++){const e=L[addDays(end,-i)];d.push(e?e.min*e.rpe:0)}
+ const mean=d.reduce((x,y)=>x+y,0)/7,sd=Math.sqrt(d.reduce((x,y)=>x+(y-mean)*(y-mean),0)/7);
+ if(mean>0&&(sd===0||mean/sd>2))add(10,"Little variety in daily load","Hard and easy days should differ. Add a lighter day.");
+ const rec=ks.slice(-3).map(k=>L[k]),av=f=>{const v=rec.map(f).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+ const sl=av(e=>e.sleep),so=av(e=>e.sore),hy=av(e=>e.hyd),cur=L[end];
+ if(sl!=null){if(sl<6)add(15,"Sleep averaging "+sl.toFixed(1)+" h","Short sleep slows recovery.");else if(sl<7)add(8,"Sleep averaging "+sl.toFixed(1)+" h","Aim for 8 hours or more.")}
+ if(cur&&cur.sore>=4)add(15,"High soreness today","Your muscles have not recovered.");else if(so!=null&&so>=3.5)add(10,"Soreness staying high","Several days of sore muscles in a row.");
+ if(hy!=null&&hy<=2)add(5,"Low hydration","Drink more through the day.");
+ if([0,1,2].every(i=>{const e=L[addDays(end,-i)];return e&&e.min>0&&e.rpe>=7}))add(8,"Three hard days in a row","Put an easy day between hard ones.");
+ let run=0;while(run<14){const e=L[addDays(end,-run)];if(e&&e.min>0)run++;else break}
+ if(run>=6)add(8,run+" training days without a rest day","Schedule a full rest day.");
+ let force=false;const n=cur&&cur.nig;
+ if(n&&n.sev>0){const ar=n.area&&n.area!="none"?n.area:"body";if(n.sev>=3){force=true;add(35,"Sharp pain ("+ar+")","Stop hard training and see a physio or doctor.")}else if(n.sev==2)add(20,"Moderate niggle ("+ar+")","Reduce load and get it checked if it lasts.");else add(8,"Mild niggle ("+ar+")","Monitor it daily.")}
+ return{score:Math.min(100,F.reduce((x,f)=>x+f.p,0)),F,span,force}}
+const lvl=k=>k.force||k.score>=50?["High","var(--bad)"]:k.score>=25?["Moderate","var(--warn)"]:["Low","var(--ok)"];
+function riskUI(){const el=$("#risk");if(!el)return;const k=risk(TD());
+ if(!k){el.innerHTML="<p style='margin:0'>Log a few days of training and check-ins to see your indicator.</p>";return}
+ const lv=lvl(k),tr=[];for(let i=13;i>=0;i--){const q=risk(addDays(TD(),-i));tr.push(q?q.score:0)}
+ el.innerHTML=`<div class="big">${k.score}</div><div style="margin:6px 0"><span class="zone" style="background:${lv[1]}">${lv[0]} risk</span></div><div class="note">Confidence: ${k.span>=21?"good, "+k.span+" days of data":"low, "+k.span+" days logged (aim for 21)"}</div>${k.F.length?`<ul style="padding-left:18px">${k.F.slice().sort((a,b)=>b.p-a.p).map(f=>`<li><strong>${f.t}</strong> (+${f.p}): ${f.w}</li>`).join("")}</ul>`:"<p>No warning signs in your data right now.</p>"}<div class="bars">${tr.map(v=>`<div style="height:${Math.max(3,v)}%;background:${v>=50?"var(--bad)":v>=25?"var(--warn)":"var(--ok)"}"></div>`).join("")}</div><div class="note">Indicator over the last 14 days.</div><p class="note"><strong>What this is:</strong> a transparent score built from your training load and check-ins, based on common monitoring practice. It is not a prediction. Research has not shown that any load metric can reliably predict one person’s injury, so use it as a prompt to adjust. Pain that is sharp, gets worse or lasts should go to a physio or doctor.</p>`}
+function setNig(area,sev){const L=logs(),d=TD(),e=L[d]||{sleep:null,sore:null,hyd:null,min:0,rpe:0};e.nig={area,sev};L[d]=e;store.set("tt2.log",L);result();today()}
+function advice(){const a=advice0(),k=risk(TD());
+ if(k){if(k.force||k.score>=50){a.rec=true;a.msg="Your injury-risk indicator is "+(k.force?"high because of pain":"high ("+k.score+")")+". Take a recovery day, and see a physio if you feel pain."}
+  else if(k.score>=25&&!a.rec){a.lt=true;a.msg="Your injury-risk indicator is moderate ("+k.score+"). Keep today light."}}
+ return a}
+const _res=result;result=()=>{_res();riskUI()};
+
+function wrapDay(t,x){return t==='rec'?RECD:['Warm-up, 10 min: '+WARM].concat(x,['Cool-down: easy jog, then static stretching, 30 s each: '+STR.join(', ')])}
+// ---- warm-up, cool-down, ice-then-jog recovery, gym library, onboarding ----
+const WARM="Leg swings, high knees, walking lunges with a twist, hip circles, then 3 gradual build-up runs",
+STR=["hamstrings","quads","calves","hip flexors","groin","glutes"],
+RECD=["Cold therapy, 10 min: ice first (a cloth between ice and skin)","Easy jog, 10 min: second","Stretching and mobility, 8 min","Foam rolling, 6 min"];
+const GL=[
+["Goblet squat","Lower",["2 × 10","3 × 8","4 × 6"],"Chest up, knees over toes, drive through the whole foot."],
+["Romanian deadlift","Lower",["2 × 10","3 × 8","4 × 6"],"Hinge at the hips, flat back, feel the hamstrings load."],
+["Bulgarian split squat","Lower",["2 × 8 each leg","3 × 8 each leg","4 × 6 each leg"],"Back foot on a bench, torso tall, control the descent."],
+["Hip thrust","Lower",["2 × 12","3 × 10","4 × 8"],"Chin tucked, squeeze the glutes at the top, ribs down."],
+["Walking lunge","Lower",["2 × 10 each leg","3 × 10 each leg","4 × 12 each leg"],"Long stride, knee tracks over the toes, push through the front heel."],
+["Nordic hamstring curl","Prehab",["2 × 4","3 × 5","4 × 6"],"Hips locked forward, lower as slowly as you can."],
+["Copenhagen plank","Prehab",["2 × 15 s each side","3 × 20 s each side","3 × 30 s each side"],"Body in a straight line, keep the top hip lifted."],
+["Single-leg calf raise","Prehab",["2 × 12","3 × 12","4 × 15"],"Full range, pause at the top, lower for three seconds."],
+["Push-up","Upper",["2 × 8","3 × 12","4 × 15"],"Body straight, elbows about 45 degrees from the body."],
+["Dumbbell row","Upper",["2 × 10","3 × 10","4 × 8"],"Pull the elbow to the hip, do not twist your torso."],
+["Pull-up or lat pulldown","Upper",["2 × 6","3 × 8","4 × 8"],"Start from a full hang, lead with your chest."],
+["Overhead press","Upper",["2 × 8","3 × 8","4 × 6"],"Ribs down, squeeze the glutes, press in a straight line."],
+["Plank","Core",["2 × 30 s","3 × 40 s","3 × 60 s"],"Straight line from head to heels, breathe steadily."],
+["Side plank","Core",["2 × 20 s each side","3 × 30 s each side","3 × 40 s each side"],"Stack your feet, lift the hips, do not sag."],
+["Dead bug","Core",["2 × 8 each side","3 × 10 each side","4 × 10 each side"],"Press your lower back into the floor, move slowly."],
+["Pallof press","Core",["2 × 10 each side","3 × 10 each side","3 × 12 each side"],"Resist the pull, keep the hips square."],
+["Box jump","Power",["2 × 4","3 × 5","4 × 5"],"Land softly and step down, reset between reps."],
+["Medicine-ball slam","Power",["2 × 8","3 × 8","4 × 10"],"Reach tall, slam through the floor, brace your core."],
+["Kettlebell swing","Power",["2 × 10","3 × 12","4 × 15"],"Snap the hips, arms stay loose, power comes from the glutes."]];
+function gymLib(){const el=$("#gymlib");if(!el)return;const L=S.lvl;
+ el.innerHTML=["Lower","Upper","Core","Power","Prehab"].map(c=>`<h3 style="margin:14px 0 4px">${c}</h3>`+GL.filter(g=>g[1]==c).map(g=>`<details class="drill"><summary><span class="watch">${c}</span><h3>${g[0]}</h3><div class="dose">${LV[L]}: ${g[2][L]} · rest ${REST[L]}</div></summary><div class="body"><ul><li>${g[3]}</li></ul></div></details>`).join("")).join("")+`<p class="note">Warm up first, use a weight you can control, and ask a coach to check your form on heavy lifts.</p>`}
+const buildToday0=buildToday1;
+function buildToday(){
+ const r=buildToday0(),dt=S.dt||"n",t=S.t||60,w=t<=15?3:t<=30?5:10,L=r.L;
+ const wu={name:"Warm-up",anim:null,dose:WARM,cue:"Raise your heart rate gradually before any hard work.",min:w,norest:1,tag:"All"},
+ cd={name:"Cool-down and stretching",anim:null,dose:"Easy jog, then hold each stretch 30 seconds: "+STR.join(", "),cue:"Slow your breathing. Stretch to mild tension, never pain.",min:w,norest:1,tag:"All"};
+ if(r.rec){r.items=[{name:"Cold therapy",anim:null,dose:"10 minutes: ice pack or cold water on sore areas, never ice directly on bare skin",cue:"Order: ice first, easy jog second.",min:10},{name:"Easy jog",anim:null,dose:"10 minutes at a conversational pace",cue:"If anything hurts, stop and walk.",min:10},{name:"Stretching and mobility",anim:null,dose:STR.join(", ")+": 30 seconds each",cue:"Gentle tension only.",min:8},{name:"Foam rolling",anim:null,dose:"6 minutes on legs and back",cue:"Roll slowly, pause on tight spots.",min:6}]}
+ else{if(dt=="gym"){const m=[8,10,12][L],n=Math.max(1,Math.min(6,Math.floor((t-2*w)/m))),seq=["Lower","Power","Prehab","Upper","Core","Lower"],k=new Date().getDate()+SH;
+  r.items=seq.slice(0,n).map((c,j)=>{const a=GL.filter(g=>g[1]==c),g=a[(k+j*2)%a.length];return{name:g[0],anim:null,dose:g[2][L]+" · rest "+REST[L],cue:g[3],min:m,tag:c}})}
+  r.items=[wu].concat(r.items,[cd]);if(t<=15)r.items.forEach(x=>{if(!x.norest)x.min=Math.min(x.min,15-2*w)})}
+ r.t=r.items.reduce((s,x)=>s+x.min,0);return r}
+function welcome(){const w=$("#wel");if(!w)return;w.hidden=!!store.get("tt3.seen",0);
+ w.innerHTML=`<strong>Welcome to Touchline</strong><p style="margin:6px 0">1. Pick your position and level on the Drills tab. 2. Each day open Today, tap how sore you are and press Start. 3. After the session, tap how it felt. Your data stays on this phone.</p><button class="btn" id="wok">Got it</button>`;
+ $("#wok").onclick=()=>{store.set("tt3.seen",1);w.hidden=true}}
+function initShare(){const st=$("#shn"),msg=m=>st.textContent=m,u=location.href,ok=/^https?:/.test(location.protocol);
+ if(!ok)msg("This copy is a local file, so there is no web link yet. Upload it to a host first, then Copy link will work.");
+ if(navigator.share)$("#shr").hidden=false;
+ $("#cpl").onclick=()=>{if(!ok){msg("There is no web link yet. Upload the app to a host first.");return}
+  const t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();let d=false;try{d=document.execCommand("copy")}catch(e){}t.remove();
+  if(d)msg("Link copied. Paste it anywhere to share.");else try{navigator.clipboard.writeText(u).then(()=>msg("Link copied. Paste it anywhere to share."),()=>msg("Copy failed. Copy the address from your browser’s address bar."))}catch(e){msg("Copy failed. Copy the address from your browser’s address bar.")}};
+ $("#shr").onclick=async()=>{try{await navigator.share({title:"Touchline",text:"A football training coach",url:u})}catch(e){}}}
+
+window.addEventListener('error',e=>{const b=document.getElementById('errb')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'errb'}));b.textContent='Something went wrong: '+(e.message||'unknown error')+'. Please tell the developer what you were doing.'});
+const gc=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};
+init();
+</script>
+</body>
+</html>
